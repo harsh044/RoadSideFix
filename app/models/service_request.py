@@ -90,14 +90,14 @@ class ServiceRequest(Base):
         nullable=True,
     )
 
-    customer_location = mapped_column(
-        Geography(
-            geometry_type="POINT",
-            srid=4326,
-            spatial_index=True,
-        ),
-        nullable=False,
-    )
+    # customer_location = mapped_column(
+    #     Geography(
+    #         geometry_type="POINT",
+    #         srid=4326,
+    #         spatial_index=True,
+    #     ),
+    #     nullable=False,
+    # )
 
     estimated_price: Mapped[float | None] = mapped_column(
         Float,
