@@ -29,7 +29,7 @@ class AdminResponse(BaseModel):
 class AdminUserResponse(BaseModel):
     id: UUID
     name: str
-    email: str
+    email: str | None
     phone: str | None
     role: str
     is_active: bool
