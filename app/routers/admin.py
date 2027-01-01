@@ -20,8 +20,6 @@ from app.schemas.admin import (
     AdminCreate,
     AdminResponse,
 )
-from app.core.security import hash_password
-
 from app.dependencies.auth import get_current_user
 from app.core.database import get_db
 from sqlalchemy.orm import Session
@@ -79,7 +77,6 @@ def create_admin(
         name=data.name,
         email=data.email,
         phone=data.phone,
-        password_hash=hash_password(data.password),
         role="admin",
     )
 

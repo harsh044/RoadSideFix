@@ -13,7 +13,6 @@ class AdminCreate(BaseModel):
     name: str
     email: EmailStr
     phone: str
-    password: str
 
 
 class AdminResponse(BaseModel):

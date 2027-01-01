@@ -5,7 +5,6 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.core.database import SessionLocal
-from app.core.security import hash_password
 from app.models.user import User, UserRole
 
 
@@ -29,7 +28,6 @@ def create_admin():
             name="RoadSide Fix Admin",
             email=email,
             phone="1122334455",
-            password_hash=hash_password("admin@123"),
             role=UserRole.ADMIN,
             is_active=True,
         )

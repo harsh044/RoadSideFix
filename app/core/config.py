@@ -13,7 +13,12 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 30
     refresh_token_expire_days: int = 7
 
-    redis_url: str = "redis://localhost:6379/0"
+    # redis_url: str = "redis://localhost:6379/0"
+    redis_url: str 
+    sms_api_key: str
+    otp_expiry_seconds: int = 300
+    otp_resend_seconds: int = 60
+    otp_max_attempts: int = 5
 
     razorpay_key_id: str
     razorpay_key_secret: str

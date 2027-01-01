@@ -2,9 +2,6 @@ alembic
 annotated-doc
 annotated-types
 anyio
-argon2-cffi
-argon2-cffi-bindings
-cffi
 click
 colorama
 dnspython

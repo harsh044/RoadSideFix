@@ -1,14 +1,27 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.core.config import settings
 
 
 # PostgreSQL database engine
+database_url = settings.database_url
+if database_url.startswith("postgresql://"):
+    database_url = database_url.replace(
+        "postgresql://",
+        "postgresql+psycopg://",
+        1,
+    )
+
 engine = create_engine(
-    settings.database_url,
+    database_url,
     pool_pre_ping=True,
-    echo=False,  # Change to True when debugging SQL
+    poolclass=NullPool,
+    connect_args={
+        "prepare_threshold": None,
+    },
+    echo=False,
 )
 
 
