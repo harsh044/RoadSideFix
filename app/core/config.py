@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     # redis_url: str = "redis://localhost:6379/0"
     redis_url: str 
-    sms_api_key: str
+    sms_api_key: str | None
     otp_expiry_seconds: int = 300
     otp_resend_seconds: int = 60
     otp_max_attempts: int = 5
